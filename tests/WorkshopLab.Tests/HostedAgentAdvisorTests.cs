@@ -7,6 +7,19 @@ public class HostedAgentAdvisorTests
     private readonly HostedAgentAdvisor _advisor = new();
 
     [Fact]
+    public void RecommendImplementationShape_ReturnsFullStack_WhenAllThreeFlagsAreYes()
+    {
+        var result = _advisor.RecommendImplementationShape(
+            "Build an orchestrated pipeline with private APIs",
+            "yes",
+            "yes",
+            "yes");
+
+        Assert.Contains("full-stack", result);
+        Assert.Contains("custom code, external tool access, and multi-step orchestration", result);
+    }
+
+    [Fact]
     public void RecommendImplementationShape_ReturnsHostedAgent_WhenCustomLogicIsNeeded()
     {
         var result = _advisor.RecommendImplementationShape(

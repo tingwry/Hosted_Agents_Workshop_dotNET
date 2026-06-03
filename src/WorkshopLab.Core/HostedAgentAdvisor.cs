@@ -40,6 +40,18 @@ public sealed class HostedAgentAdvisor
             reasons.Add("the scenario can start with lightweight prompting and does not need custom runtime logic yet");
         }
 
+        if (requiresCode && requiresTools && requiresWorkflow)
+        {
+            return string.Join(
+                Environment.NewLine,
+                [
+                    $"Recommended implementation: Hosted agent (full-stack)",
+                    $"Scenario goal: {goal}",
+                    "Why: the scenario requires custom code, external tool access, and multi-step orchestration — all three hosted-agent strengths.",
+                    "Suggested next step: start with a code-based hosted agent, register local tools for each integration, and add a workflow layer to orchestrate them."
+                ]);
+        }
+
         return string.Join(
             Environment.NewLine,
             [
